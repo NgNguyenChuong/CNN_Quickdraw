@@ -2,6 +2,14 @@
 
 Vẽ một hình bằng chuột/cảm ứng trên canvas, hoặc bằng đầu ngón trỏ trước webcam. Ứng dụng đoán ngay bạn đang vẽ gì trong **25 vật thể**, kết quả cập nhật khi bạn còn đang vẽ.
 
+
+🌐 **Dùng thử:** https://chuonglab.dpdns.org/ · 🎬 **Demo:** xem video bên dưới
+
+
+https://github.com/user-attachments/assets/bb487b03-299e-4a49-992e-37b99271e786
+
+
+
 | | |
 |---|---|
 | **Model** | CNN nhỏ (2.7 MB), huấn luyện trên dữ liệu Quick Draw của Google |
