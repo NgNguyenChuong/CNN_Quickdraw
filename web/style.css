@@ -1,0 +1,60 @@
+/* Giao diện dùng chung cho index.html (canvas) và camera.html */
+:root {
+  --bg: #f4f6fb; --card: #fff; --text: #1e2433; --muted: #6b7385; --line: #e3e7f0;
+  --accent: #4f6df5; --accent-soft: #eaeefe; --ok: #1fa971;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.page { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+
+header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+h1 { margin: 0; font-size: 1.8rem; letter-spacing: -.02em; }
+.sub { margin: 0 0 20px; color: var(--muted); }
+nav a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: .95rem; }
+nav a:hover { text-decoration: underline; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: 0 1px 3px rgba(30, 36, 51, .05); }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; align-items: start; }
+@media (max-width: 760px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+
+/* khung vẽ */
+canvas#cv { display: block; width: 100%; aspect-ratio: 1; border-radius: 12px; background: #fff; touch-action: none; cursor: crosshair;
+  background-image: radial-gradient(#d5dbe8 1px, transparent 1px); background-size: 20px 20px; border: 1px solid var(--line); }
+/* touch-action: none = kéo ngón tay để vẽ, không cuộn trang */
+#stage { position: relative; width: 100%; aspect-ratio: 4/3; background: #222; border-radius: 12px; overflow: hidden; }
+#stage video, #stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#stage video { transform: scaleX(-1); }   /* soi gương để vẽ tự nhiên; toạ độ nét cũng được lật cùng cách (xem camera.html loop) */
+
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+button { font: inherit; font-weight: 600; padding: 8px 18px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--text); cursor: pointer; }
+button:hover:not(:disabled) { background: var(--accent-soft); border-color: var(--accent); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.primary:hover:not(:disabled) { background: #3d59e0; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.tip { color: var(--muted); font-size: .9rem; }
+#status { color: var(--muted); margin: 0 0 12px; }
+
+/* kết quả */
+#top { min-height: 84px; display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+#top .empty { color: var(--muted); }
+#top .icon { font-size: 3rem; line-height: 1; }
+#top small { display: block; color: var(--muted); font-size: .85rem; }
+#top strong { font-size: 1.5rem; text-transform: capitalize; }
+.row { display: grid; grid-template-columns: 28px 86px 1fr 42px; gap: 8px; align-items: center; margin: 8px 0; font-size: .95rem; }
+.row span:first-child { font-size: 1.3rem; }
+.row .pct { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bar { background: var(--accent-soft); border-radius: 99px; height: 10px; overflow: hidden; }
+.bar > div { background: var(--accent); height: 100%; border-radius: 99px; transition: width .15s; }
+.row:first-child .bar > div { background: var(--ok); }
+#hint { color: var(--muted); font-size: .85rem; min-height: 1.3em; margin: 12px 0 0; }
+
+/* danh sách những thứ có thể vẽ */
+#classes-card { margin-top: 16px; }
+#classes-card h2 { margin: 0 0 4px; font-size: 1.1rem; }
+#classes-card p { margin: 0 0 12px; color: var(--muted); font-size: .9rem; }
+#classes { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; }
+.chip { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: #fafbfe; transition: .15s; }
+.chip .ic { font-size: 1.5rem; line-height: 1; }
+.chip b { display: block; white-space: nowrap; font-weight: 600; font-size: .9rem; text-transform: capitalize; line-height: 1.2; }
+.chip i { display: block; font-style: normal; font-size: .75rem; color: var(--muted); line-height: 1.2; }
+.chip.active { background: var(--accent-soft); border-color: var(--accent); transform: scale(1.04); box-shadow: 0 2px 8px rgba(79, 109, 245, .25); }

@@ -1,0 +1,14 @@
+# Không đưa vào build context: thứ nặng, thứ bí mật, thứ chỉ dùng khi huấn luyện
+.git
+.venv
+.env
+__pycache__
+data
+cache
+mlruns
+mlflow.db*
+checkpoints
+tests
+# artifacts/: bỏ hết TRỪ model đã xuất (cần đóng gói vào image)
+artifacts/*
+!artifacts/model

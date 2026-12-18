@@ -1,0 +1,31 @@
+base: configs/base.yaml
+
+# Kiến trúc thắng ở stage ablation (n_blocks, use_bn, dropout) do `train.py ablation` ghi ra
+inherit: [artifacts/best_arch.yaml]
+
+overrides:
+  seeds: [0]
+
+# Hyperparameter search space
+search_space:
+  lr: [0.0001, 0.0005, 0.001, 0.005]
+  batch_size: [64, 128, 256]
+  hidden: [128, 256, 512]
+  dropout: [0.2, 0.3, 0.5]
+  optimizer: [adam, adamw]
+  weight_decay: [0.0, 0.0001, 0.001]
+
+# Search strategy
+tuning:
+  method: optuna
+  sampler: tpe
+  pruner: median       # cắt trial kém giữa chừng (so val_loss theo epoch) để tiết kiệm thời gian
+  n_trials: 30
+  metric: val_loss
+  direction: minimize
+  seed: 42
+
+# Verify top configurations: chạy lại top_k trial tốt nhất với nhiều seed, chọn theo trung bình metric trên VALID
+verification:
+  top_k: 3
+  seeds: [0, 1, 2]

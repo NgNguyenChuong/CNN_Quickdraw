@@ -1,0 +1,11 @@
+base: configs/base.yaml
+
+# Kiến trúc thắng (ablation) + hyperparameter thắng (tuning) do hai stage trước ghi ra
+inherit:
+  - artifacts/best_arch.yaml
+  - artifacts/best_hparams.yaml
+
+overrides:
+  epochs: 50
+  patience: 5
+  seeds: [0, 1, 2]

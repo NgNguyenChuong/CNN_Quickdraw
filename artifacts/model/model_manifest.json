@@ -1,0 +1,34 @@
+{
+  "name": "quickdraw-cnn",
+  "version": "1",
+  "alias_resolved_from": "champion",
+  "run_id": "94c976d9d29941d5807ec443076b98a1",
+  "seed": "2",
+  "exported_at": "2026-12-17T16:33:25+00:00",
+  "metrics": {
+    "best_val_top1": 0.9535,
+    "test_top1": 0.9547,
+    "test_top3": 0.9855,
+    "test_macro_f1": 0.9547,
+    "p95_latency_ms": 0.9602,
+    "model_size_mb": 2.6663
+  },
+  "hp": {
+    "n_blocks": 3,
+    "use_bn": true,
+    "dropout": 0.3,
+    "hidden": 512,
+    "lr": 0.0005,
+    "batch_size": 64,
+    "optimizer": "adam",
+    "weight_decay": 0.0001,
+    "epochs": 50,
+    "patience": 5
+  },
+  "num_classes": 25,
+  "model_sha256": "14891e12e31b95195bc43846e4a0841433192d25da1a324df196f57bc2d9d153",
+  "git_commit": "unknown",
+  "git_dirty": "True",
+  "trained_with_torch": "2.14.1+cu130",
+  "exported_with_torch": "2.14.1+cu130"
+}

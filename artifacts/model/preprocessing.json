@@ -1,0 +1,18 @@
+{
+  "input_shape": [
+    1,
+    28,
+    28
+  ],
+  "value_range": [
+    0,
+    1
+  ],
+  "ink": "white_on_black",
+  "rasterize": {
+    "size": 28,
+    "margin": 2,
+    "line_width": 6,
+    "ss": 4
+  }
+}

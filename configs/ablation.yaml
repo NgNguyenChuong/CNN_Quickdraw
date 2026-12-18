@@ -1,0 +1,21 @@
+base: configs/base.yaml
+
+# Chọn kiến trúc: thắng = trung bình qua các seed của metric trên VALID tốt nhất. Không dùng TEST.
+selection:
+  metric: val_loss
+  direction: minimize
+
+experiments:
+  A_baseline: {}
+
+  B_bn:
+    use_bn: true
+
+  C_dropout:
+    use_bn: true
+    dropout: 0.5
+
+  D_blocks3:
+    use_bn: true
+    dropout: 0.5
+    n_blocks: 3

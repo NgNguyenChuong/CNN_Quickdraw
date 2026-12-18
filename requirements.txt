@@ -1,0 +1,16 @@
+torch>=2.0
+numpy>=1.23
+pandas>=1.5
+scipy>=1.9
+matplotlib>=3.6
+mlflow
+pyyaml
+psutil
+optuna
+pillow
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic-settings
+httpx
+pytest

@@ -1,0 +1,34 @@
+# Model architecture
+n_blocks: 2
+use_bn: false
+dropout: 0.0
+hidden: 256
+
+# Training (không dùng LR scheduler)
+lr: 0.001
+batch_size: 256
+optimizer: adam        # adam | adamw (weight_decay của adam là L2, của adamw là decoupled)
+weight_decay: 0.0
+epochs: 50
+patience: 5            # early stopping theo val_loss
+
+# Reproducibility
+seeds: [0, 1, 2]
+
+# Data: sketch-rnn stroke-3 (.npz) -> ảnh 28x28 -> cache .npy. Dùng đúng split train/valid/test gốc.
+# Lớp = các file sketchrnn_*.npz, bỏ *.full.npz (bản apple trùng lớp). Đường dẫn tính từ thư mục quick-draw/.
+data:
+  dir: data
+  cache_dir: cache
+  n_train_per_class: 10000
+  seed: 0
+
+# MLflow: mỗi stage = 1 parent run, mỗi (thí nghiệm, seed) = 1 child run
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment: quickdraw-cnn
+  registered_model: quickdraw-cnn
+
+# Nơi các stage ghi kết quả để stage sau đọc (ablation -> tuning -> final)
+artifacts_dir: artifacts
+checkpoints_dir: checkpoints

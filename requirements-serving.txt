@@ -1,0 +1,11 @@
+# Chỉ những gì cần để PHỤC VỤ model (không có mlflow, optuna, pandas, scipy, matplotlib, psutil của phần huấn luyện).
+# Ghim đúng phiên bản đã test để build lúc nào cũng ra cùng một image.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1+cpu        # bản CPU: nhỏ hơn bản CUDA hàng GB, và container không cần GPU
+numpy==2.2.6
+pillow==12.3.0
+PyYAML==6.0.5            # src/config.py (được src/data.py import)
+fastapi==0.162.5
+uvicorn[standard]==0.54.0
+python-multipart==0.0.32 # nhận upload ảnh ở /predict/image
+pydantic-settings==2.15.0

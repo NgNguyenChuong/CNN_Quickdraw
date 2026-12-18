@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick Draw</title>
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>✏️ Quick Draw</h1>
+    <nav><a href="camera.html">📷 Vẽ bằng camera</a></nav>
+  </header>
+  <p class="sub">Vẽ một hình bất kỳ trong danh sách bên dưới, AI sẽ đoán ngay khi bạn đang vẽ.</p>
+
+  <div class="layout">
+    <div class="card">
+      <canvas id="cv" width="400" height="400"></canvas>
+      <div class="toolbar">
+        <button id="clear" class="primary">🗑 Xóa và vẽ lại</button>
+        <span class="tip">Dùng chuột hoặc ngón tay để vẽ</span>
+      </div>
+    </div>
+    <div class="card">
+      <div id="top"><span class="empty">Hãy vẽ gì đó...</span></div>
+      <div id="bars"></div>
+      <p id="hint"></p>
+    </div>
+  </div>
+
+  <div class="card" id="classes-card">
+    <h2>Bạn có thể vẽ gì?</h2>
+    <p>AI nhận diện được 25 vật thể này. Cái nào đang được đoán sẽ sáng lên.</p>
+    <div id="classes"></div>
+  </div>
+</div>
+
+<script type="module">
+import { createPredictor, showResult } from "./api.js?v=2";
+const cv = document.getElementById("cv");
+const ctx = cv.getContext("2d");
+ctx.lineWidth = 6; ctx.strokeStyle = "#1e2433"; ctx.lineCap = ctx.lineJoin = "round";
+
+// Dữ liệu cốt lõi: danh sách nét, mỗi nét là danh sách điểm [x, y]. Đây chính là thứ gửi lên server.
+let strokes = [];
+let drawing = false;
+
+function pos(e) {  // toạ độ chuột trên màn hình -> toạ độ trong canvas (vì canvas có thể bị co dãn bằng CSS)
+  const r = cv.getBoundingClientRect();
+  return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height];
+}
+
+cv.addEventListener("pointerdown", e => {
+  cv.setPointerCapture(e.pointerId);       // vẫn nhận sự kiện khi chuột kéo ra ngoài canvas
+  drawing = true;
+  strokes.push([pos(e)]);                  // bắt đầu một nét mới
+  redraw();
+  predictor.schedule();
+});
+cv.addEventListener("pointermove", e => {
+  if (!drawing) return;
+  strokes[strokes.length - 1].push(pos(e));
+  redraw();
+  predictor.schedule();                    // realtime: vừa vẽ vừa dự đoán
+});
+cv.addEventListener("pointerup", () => { drawing = false; predictor.now({ final: true }); });  // nhấc bút: dự đoán ngay (+ tiếng thưởng nếu nhận ra)
+document.getElementById("clear").onclick = () => { strokes = []; redraw(); predictor.cancel(); showResult(null, []); };
+
+function redraw() {
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  for (const s of strokes) {
+    ctx.beginPath();
+    s.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+    if (s.length === 1) ctx.lineTo(s[0][0] + .1, s[0][1]);  // chạm một điểm cũng thấy chấm
+    ctx.stroke();
+  }
+}
+
+// --- Gọi API (logic dùng chung nằm trong api.js) ---
+const predictor = createPredictor(() => strokes);
+</script>
+</body>
+</html>

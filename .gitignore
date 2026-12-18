@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+.env
+
+# MLflow
+mlruns/
+mlartifacts/
+mlflow.db
+mlflow.db-*
+
+# Local generated files
+
+checkpoints/
+
+
+# Data
+data/
+datasets/
+dataset/
+cache/
+artifacts/*
+!artifacts/best_arch.yaml
+!artifacts/best_hparams.yaml
+# model đã xuất (khoảng 2.7 MB): commit để người clone chạy được ngay, không cần MLflow
+!artifacts/model/
+# macOS
+.DS_Store
